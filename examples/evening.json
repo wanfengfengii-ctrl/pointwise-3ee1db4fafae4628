@@ -1,0 +1,14 @@
+{
+  "show": {
+    "show_id": "quartz-evening",
+    "segments": ["intro", "film"],
+    "screens": [
+      {"screen_id": "left", "columns": 6, "max_lines": 3},
+      {"screen_id": "right", "columns": 4, "max_lines": 3}
+    ]
+  },
+  "edits": [
+    {"segment_id": "intro", "zh": "甲A乙", "en": ""},
+    {"segment_id": "film", "zh": "岸边", "en": "Go"}
+  ]
+}
