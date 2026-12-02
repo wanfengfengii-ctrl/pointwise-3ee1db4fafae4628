@@ -162,5 +162,18 @@ def scenario():
                 'original_a_receipt': a_receipt, 'offline_b_receipt': b_receipt}
 
 
+def main():
+    # Keep the original regression as part of the single verify entry point,
+    # then exercise the implemented shared-screen loan chain end to end.
+    import unittest
+    suite = unittest.defaultTestLoader.discover('tests', top_level_dir='.')
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    if not result.wasSuccessful():
+        return 1
+    outcome = scenario()
+    print('POINTWISE_SCENARIO ' + json.dumps(outcome, ensure_ascii=False))
+    return 0
+
+
 if __name__ == '__main__':
-    print('POINTWISE_SCENARIO ' + json.dumps(scenario(), ensure_ascii=False))
+    raise SystemExit(main())

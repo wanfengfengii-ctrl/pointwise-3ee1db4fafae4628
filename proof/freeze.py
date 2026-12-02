@@ -7,7 +7,16 @@ from proof.layout import layout_screen
 from proof.validation import require_freezable_layouts
 
 
-def initialize_edition_tables(db):
+def initialize_edition_tables(db, screen_role=False):
+    if screen_role:
+        db.execute('''
+            CREATE TABLE IF NOT EXISTS editions (
+                edition_id INTEGER PRIMARY KEY,
+                show_id TEXT NOT NULL,
+                revision_id INTEGER NOT NULL
+            )
+        ''')
+        return
     db.execute('''
         CREATE TABLE IF NOT EXISTS editions (
             edition_id INTEGER PRIMARY KEY,

@@ -1,4 +1,4 @@
-def initialize_display_tables(db):
+def initialize_display_tables(db, screen_role=False):
     db.execute('''
         CREATE TABLE IF NOT EXISTS installations (
             show_id TEXT NOT NULL,
@@ -18,15 +18,16 @@ def initialize_display_tables(db):
             FOREIGN KEY (show_id, screen_id) REFERENCES installations(show_id, screen_id)
         )
     ''')
-    db.execute('''
-        CREATE TRIGGER IF NOT EXISTS withdraw_actual_on_close
-        AFTER UPDATE OF is_open ON shows
-        WHEN OLD.is_open = 1 AND NEW.is_open = 0
-        BEGIN
-            UPDATE display_actual SET picture_id = NULL, occurrence = occurrence + 1
-            WHERE show_id = NEW.show_id AND picture_id IS NOT NULL;
-        END
-    ''')
+    if not screen_role:
+        db.execute('''
+            CREATE TRIGGER IF NOT EXISTS withdraw_actual_on_close
+            AFTER UPDATE OF is_open ON shows
+            WHEN OLD.is_open = 1 AND NEW.is_open = 0
+            BEGIN
+                UPDATE display_actual SET picture_id = NULL, occurrence = occurrence + 1
+                WHERE show_id = NEW.show_id AND picture_id IS NOT NULL;
+            END
+        ''')
 
 
 def load_installation(db, show_id, screen_id):

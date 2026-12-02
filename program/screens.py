@@ -58,6 +58,17 @@ def get_screen_pair(db, show_id):
     return tuple(ScreenSpec(**row) for row in rows)
 
 
+def get_screen_spec(db, show_id, screen_id):
+    return db.execute('''
+        SELECT screen_id, columns, max_lines FROM screen_specs
+        WHERE show_id = ? AND screen_id = ?
+    ''', (show_id, screen_id)).fetchone()
+
+
+def screen_spec_exists(db, show_id, screen_id):
+    return get_screen_spec(db, show_id, screen_id) is not None
+
+
 def find_screen_registrations(db, screen_id):
     return db.execute('''
         SELECT screen_specs.show_id, shows.is_open

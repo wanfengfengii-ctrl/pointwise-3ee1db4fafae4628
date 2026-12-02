@@ -1,6 +1,7 @@
 from display.receipts import find_receipt, record_receipt
 from display.store import load_installation, write_actual
 from program.session import resolve_active_screen
+from program.shared import is_controlled_screen
 from program.store import ApiError, identifier, positive_id, write_transaction
 from proof.frames import get_frozen_frame
 
@@ -15,6 +16,11 @@ def switch(db, screen_id, picture_id, operation_id):
             if not original.matches(screen_id, picture_id):
                 raise ApiError('operation_conflict', 'operation already has different parameters', 409)
             return original.payload()
+        if is_controlled_screen(db, screen_id):
+            # New first displays on a controlled shared screen require a grant
+            # through the screen-controller endpoint; legacy receipts still replay.
+            raise ApiError('grant_required',
+                           'controlled shared screen needs an effective grant', 409)
         show_id = resolve_active_screen(db, screen_id)
         installation = load_installation(db, show_id, screen_id)
         if installation is None:

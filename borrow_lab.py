@@ -240,17 +240,27 @@ def baseline():
         }, ensure_ascii=False))
 
 
+def loan_demo():
+    """Drive the real two-process loan chain and print the observed outcomes."""
+    import borrow_cases
+    outcome = borrow_cases.scenario()
+    print('POINTWISE_SCENARIO ' + json.dumps(outcome, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('baseline')
-    start = commands.add_parser('serve')
+    sub = parser.add_subparsers(dest='command', required=True)
+    sub.add_parser('baseline')
+    sub.add_parser('loan-demo')
+    start = sub.add_parser('serve')
     start.add_argument('--db', default='festival.sqlite3')
     start.add_argument('--host', default='127.0.0.1', choices=['127.0.0.1'])
     start.add_argument('--port', type=int, default=8765)
     args = parser.parse_args()
     if args.command == 'baseline':
         baseline()
+    elif args.command == 'loan-demo':
+        loan_demo()
     else:
         if not 0 <= args.port <= 65535:
             parser.error('--port must be between 0 and 65535')
